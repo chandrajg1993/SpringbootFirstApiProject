@@ -4,8 +4,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,7 +27,7 @@ public class ToDoService {
 		Predicate<?super  Todo> predicate  = todo -> todo.getUsername().equals(userName);
 
 
-		return todos.stream().filter(predicate).toList() ;
+		return todos.stream().filter(predicate).collect(Collectors.toList()) ;
 	}
 
 	public void addTodoData(String userName , String description , LocalDate localDate  ,boolean isActive){
